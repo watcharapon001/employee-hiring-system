@@ -1,0 +1,55 @@
+<div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md transition-colors duration-200">
+    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">Filters</h3>
+
+    <!-- Search Text -->
+    <div class="mb-6">
+        <label for="search" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Search</label>
+        <div class="relative rounded-md shadow-sm">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                    fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                        clip-rule="evenodd" />
+                </svg>
+            </div>
+            <input type="text" id="search" [ngModel]="searchText" (ngModelChange)="onSearchChange($event)"
+                class="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md py-2 border"
+                placeholder="Name or Position">
+        </div>
+    </div>
+
+    <!-- Price Range -->
+    <div class="mb-6">
+        <label for="price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Max Daily Rate: <span class="text-indigo-600 dark:text-indigo-400 font-bold">${{ currentMaxPrice }}</span>
+        </label>
+        <input type="range" id="price" [min]="minPrice" [max]="maxPrice" [ngModel]="currentMaxPrice"
+            (ngModelChange)="onPriceChange($event)"
+            class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+            <span>${{ minPrice }}</span>
+            <span>${{ maxPrice }}</span>
+        </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Skills</label>
+        <div class="flex flex-wrap gap-2">
+            <button *ngFor="let skill of availableSkills" (click)="toggleSkill(skill)"
+                [class.bg-indigo-600]="selectedSkills.has(skill)" [class.text-white]="selectedSkills.has(skill)"
+                [class.bg-gray-100]="!selectedSkills.has(skill)" [class.text-gray-700]="!selectedSkills.has(skill)"
+                [class.dark:bg-gray-700]="!selectedSkills.has(skill)"
+                [class.dark:text-gray-300]="!selectedSkills.has(skill)"
+                class="px-3 py-1 rounded-full text-xs font-medium transition-colors duration-200 border border-transparent hover:border-indigo-300 dark:hover:border-indigo-500">
+                {{ skill }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Reset -->
+    <button (click)="resetFilters()" class="w-full text-sm text-indigo-600 hover:text-indigo-800 font-medium">
+        Reset Filters
+    </button>
+</div>

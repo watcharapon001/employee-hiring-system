@@ -1,0 +1,67 @@
+<div
+  class="min-h-screen bg-gray-50 dark:bg-gray-900 font-sans text-gray-900 dark:text-white transition-colors duration-200">
+  <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-200"
+    *ngIf="authService.isLoggedIn()">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex">
+          <div class="flex-shrink-0 flex items-center">
+            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+              TalentScout
+            </h1>
+          </div>
+          <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <a *ngIf="authService.isClient()" routerLink="/" routerLinkActive="border-indigo-500 text-gray-900"
+              [routerLinkActiveOptions]="{exact: true}"
+              class="border-b-2 border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium transition-colors duration-200">
+              Hire Talent
+            </a>
+            <a *ngIf="authService.isAdmin()" routerLink="/admin" routerLinkActive="border-indigo-500 text-gray-900"
+              class="border-b-2 border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium transition-colors duration-200">
+              Manage Employees
+            </a>
+            <a *ngIf="authService.isEmployee() || authService.isClient()"
+              [routerLink]="authService.isEmployee() ? '/employee-dashboard' : '/client-dashboard'"
+              routerLinkActive="border-indigo-500 text-gray-900 dark:text-white"
+              class="border-b-2 border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 hover:text-gray-700 dark:hover:text-white inline-flex items-center px-1 pt-1 text-sm font-medium transition-colors duration-200">
+              My Dashboard
+            </a>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center gap-4">
+            <span class="text-sm font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
+              {{ authService.isAdmin() ? 'Administrator' : (authService.isEmployee() ? 'Employee' : 'Client') }}
+            </span>
+            <button (click)="authService.logout()"
+              class="text-sm text-gray-500 hover:text-red-600 font-medium transition-colors">
+              Sign out
+            </button>
+            <button (click)="toggleTheme()" class="p-2 rounded-full text-gray-500 hover:bg-gray-100 focus:outline-none">
+              <!-- Sun icon -->
+              <svg *ngIf="isDarkMode" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <!-- Moon icon -->
+              <svg *ngIf="!isDarkMode" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-10">
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+
+<app-chat-drawer *ngIf="authService.isLoggedIn()"></app-chat-drawer>

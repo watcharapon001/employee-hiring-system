@@ -1,0 +1,123 @@
+<div class="container mx-auto px-4 py-8">
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+        <div class="bg-indigo-600 px-6 py-4">
+            <h2 class="text-xl font-bold text-white">{{ editingId ? 'Edit Employee' : 'Add New Employee' }}</h2>
+        </div>
+        <div class="p-6">
+            <form (ngSubmit)="onSubmit()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">First Name</label>
+                    <input type="text" [ngModel]="firstName()" (ngModelChange)="firstName.set($event)" name="firstName"
+                        required
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Last Name</label>
+                    <input type="text" [ngModel]="lastName()" (ngModelChange)="lastName.set($event)" name="lastName"
+                        required
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Position</label>
+                    <input type="text" [ngModel]="position()" (ngModelChange)="position.set($event)" name="position"
+                        required
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Daily Rate ($)</label>
+                    <input type="number" [ngModel]="rate()" (ngModelChange)="rate.set($event)" name="rate" required
+                        min="0"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                </div>
+                <div class="col-span-full">
+                    <label class="block text-sm font-medium text-gray-700">Profile Image URL (Optional)</label>
+                    <input type="text" [ngModel]="imageUrl()" (ngModelChange)="imageUrl.set($event)" name="imageUrl"
+                        placeholder="https://..."
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                </div>
+                <div class="col-span-full">
+                    <label class="block text-sm font-medium text-gray-700">Skills (Comma separated)</label>
+                    <input type="text" [ngModel]="skills()" (ngModelChange)="skills.set($event)" name="skills"
+                        placeholder="Angular, TypeScript, Tailwind"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                </div>
+
+                <div class="md:col-span-2 lg:col-span-4 flex justify-end gap-2 mt-4">
+                    <button type="button" (click)="resetForm()" *ngIf="editingId"
+                        class="bg-gray-200 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-300 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" [disabled]="!firstName() || !lastName() || !position()"
+                        class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors disabled:opacity-50">
+                        {{ editingId ? 'Update Employee' : 'Add Employee' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage()" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4"
+        role="alert">
+        <strong class="font-bold">Database Connection Error: </strong>
+        <span class="block sm:inline">{{ errorMessage() }} (Please check console for more details)</span>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+            <h2 class="text-xl font-bold text-gray-800">Employee List</h2>
+            <button (click)="seedData()" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                Seed Database with Mock Data
+            </button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Employee</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Position</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rate
+                        </th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    <tr *ngFor="let employee of employees$ | async">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <img class="h-10 w-10 rounded-full" [src]="employee.imageUrl" alt="">
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-medium text-gray-900">{{ employee.firstName }} {{
+                                        employee.lastName }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ employee.position }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${{ employee.rate }}/day</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <button (click)="viewHistory(employee)"
+                                class="text-green-600 hover:text-green-900 mr-4">History</button>
+                            <button (click)="edit(employee)"
+                                class="text-indigo-600 hover:text-indigo-900 mr-4">Edit</button>
+                            <button (click)="delete(employee.id!)"
+                                class="text-red-600 hover:text-red-900">Delete</button>
+                        </td>
+                    </tr>
+                    <tr *ngIf="(employees$ | async)?.length === 0">
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">
+                            No employees found. Add one above.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <app-admin-history-modal *ngIf="historyEmployee()" [employee]="historyEmployee()!" (close)="closeHistory()">
+    </app-admin-history-modal>
+</div>

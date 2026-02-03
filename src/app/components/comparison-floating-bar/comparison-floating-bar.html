@@ -1,0 +1,16 @@
+<div *ngIf="count() > 0"
+    class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-lg z-50 flex items-center space-x-6 animate-fade-in-up">
+    <div class="flex items-center space-x-2">
+        <span class="bg-indigo-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">{{ count() }}</span>
+        <span class="text-sm font-medium">Candidates selected to compare</span>
+    </div>
+    <div class="flex items-center space-x-4 border-l border-gray-700 pl-6">
+        <button (click)="clear()" class="text-sm text-gray-400 hover:text-white transition-colors">
+            Clear
+        </button>
+        <button (click)="viewComparison()"
+            class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-4 py-2 rounded-full transition-colors">
+            Compare Now
+        </button>
+    </div>
+</div>

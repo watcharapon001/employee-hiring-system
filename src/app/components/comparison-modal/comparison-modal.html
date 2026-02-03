@@ -1,0 +1,92 @@
+<div class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"
+            (click)="close.emit()">
+        </div>
+
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+        <!-- Modal Panel -->
+        <div
+            class="inline-block align-bottom bg-gray-50 dark:bg-gray-900 rounded-xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-5xl sm:w-full">
+            <div
+                class="bg-white dark:bg-gray-800 px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Compare Candidates</h3>
+                <button (click)="close.emit()" class="text-gray-400 hover:text-gray-500 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-x-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div *ngFor="let emp of candidates"
+                        class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col">
+                        <!-- Header -->
+                        <div class="p-4 text-center border-b border-gray-100 dark:border-gray-700 relative">
+                            <button (click)="remove(emp.id!)"
+                                class="absolute top-2 right-2 text-gray-400 hover:text-red-500">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                            <img [src]="emp.imageUrl" class="h-20 w-20 rounded-full mx-auto object-cover mb-3 shadow-md"
+                                alt="">
+                            <h4 class="font-bold text-gray-900 dark:text-white text-lg">{{ emp.firstName }} {{
+                                emp.lastName }}</h4>
+                            <p class="text-indigo-600 dark:text-indigo-400 font-medium text-sm">{{ emp.position }}</p>
+                        </div>
+
+                        <!-- Details -->
+                        <div class="p-4 space-y-4 flex-1">
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase font-semibold">Daily Rate</p>
+                                <p class="text-lg font-bold text-gray-900 dark:text-gray-200">${{ emp.rate }}</p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase font-semibold">Rating</p>
+                                <div class="flex items-center text-yellow-400">
+                                    <span class="font-bold text-gray-900 dark:text-white mr-1">{{ emp.rating }}</span>
+                                    <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                                        <path
+                                            d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                                    </svg>
+                                    <span class="text-xs text-gray-400 ml-1">({{ emp.reviewCount }})</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase font-semibold mb-2">Top Skills</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span *ngFor="let skill of emp.skills?.slice(0, 5)"
+                                        class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs rounded">
+                                        {{ skill }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div *ngIf="emp.experience && emp.experience.length">
+                                <p class="text-xs text-gray-500 uppercase font-semibold">Exp</p>
+                                <p class="text-sm text-gray-700 dark:text-gray-300">{{ emp.experience[0].role }} at {{
+                                    emp.experience[0].company }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Action -->
+                        <div class="p-4 border-t border-gray-100 dark:border-gray-700 mt-auto">
+                            <button (click)="onHire(emp)"
+                                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg text-sm transition-colors">
+                                Hire This Candidate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

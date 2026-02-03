@@ -1,0 +1,77 @@
+<div class="fixed inset-0 z-[60] overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+        <!-- Modal Panel -->
+        <div
+            class="inline-block align-bottom bg-white dark:bg-gray-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full">
+
+            <!-- Loading Overlay -->
+            <div *ngIf="isProcessing()"
+                class="absolute inset-0 bg-white/80 dark:bg-gray-900/80 index-10 flex flex-col items-center justify-center z-10">
+                <svg class="animate-spin h-10 w-10 text-indigo-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
+                </svg>
+                <p class="text-indigo-600 font-semibold animate-pulse">Processing Payment...</p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div
+                        class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 sm:mx-0 sm:h-10 sm:w-10">
+                        <svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white" id="modal-title">
+                            Payment Details
+                        </h3>
+                        <div class="mt-2">
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                                {{ description }}
+                            </p>
+
+                            <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded mb-4 text-center">
+                                <span class="block text-xs uppercase text-gray-500 dark:text-gray-400">Total
+                                    Amount</span>
+                                <span class="text-2xl font-bold text-gray-900 dark:text-white">${{ amount |
+                                    number:'1.2-2' }}</span>
+                            </div>
+
+                            <div class="flex flex-col items-center justify-center space-y-4 mb-4">
+                                <div class="bg-white p-4 rounded-xl border-2 border-gray-200 shadow-inner">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MockPayment-{{amount}}"
+                                        alt="Payment QR Code" class="w-48 h-48 object-contain">
+                                </div>
+                                <p class="text-xs text-gray-500 text-center max-w-xs">
+                                    Scan this QR code with your banking app to complete the payment.
+                                </p>
+                            </div>
+
+                            <p *ngIf="error()" class="text-red-600 text-xs mt-2 text-center">{{ error() }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-700 px-4 py-3 sm:px-6 sm:flex sm:flex-col sm:align-center space-y-3">
+                <button (click)="process()" [disabled]="isProcessing()"
+                    class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-3 bg-indigo-600 text-lg font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Simulate Scan / Check Status
+                </button>
+                <button (click)="close.emit()" [disabled]="isProcessing()"
+                    class="w-full inline-flex justify-center rounded-md border border-gray-300 dark:border-gray-600 shadow-sm px-4 py-2 bg-white dark:bg-gray-700 text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

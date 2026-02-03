@@ -1,0 +1,107 @@
+<div class="space-y-6">
+    <!-- Header & Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Welcome Card -->
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl shadow-lg p-6 text-white md:col-span-2">
+            <h2 class="text-2xl font-bold mb-2">Welcome back!</h2>
+            <p class="text-indigo-100 mb-6">Here's what's happening with your profile today.</p>
+
+            <div class="flex items-center space-x-4">
+                <div class="bg-white/20 rounded-lg p-3 backdrop-blur-sm">
+                    <p class="text-xs text-indigo-100 font-medium uppercase">Current Status</p>
+                    <div class="flex items-center mt-1">
+                        <span class="w-2 h-2 rounded-full mr-2" [class.bg-green-400]="isAvailable()"
+                            [class.bg-red-400]="!isAvailable()"></span>
+                        <span class="font-bold">{{ isAvailable() ? 'Available for Hire' : 'Unavailable' }}</span>
+                    </div>
+                </div>
+                <button (click)="toggleAvailability()"
+                    class="bg-white text-indigo-600 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-indigo-50 transition-colors">
+                    {{ isAvailable() ? 'Go Offline' : 'Go Online' }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Earnings Card -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 border border-gray-100 dark:border-gray-700">
+            <h3 class="text-gray-500 dark:text-gray-400 text-sm font-medium uppercase tracking-wider">Total Earnings
+            </h3>
+            <div class="mt-4 flex items-baseline">
+                <span class="text-4xl font-extrabold text-gray-900 dark:text-white">${{ totalEarnings() | number
+                    }}</span>
+                <span class="ml-2 text-sm text-green-500 font-medium">+12%</span>
+            </div>
+            <p class="mt-2 text-sm text-gray-400">Since last month</p>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Upcoming Schedule -->
+        <div
+            class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Upcoming Schedule</h3>
+                <span
+                    class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded dark:bg-indigo-200 dark:text-indigo-900">
+                    {{ upcomingBookings().length }} Upcoming
+                </span>
+            </div>
+
+            <div class="divide-y divide-gray-100 dark:divide-gray-700">
+                <div *ngFor="let booking of upcomingBookings()"
+                    class="p-6 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-indigo-100 dark:bg-indigo-900/50 p-3 rounded-lg">
+                                <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-semibold text-gray-900 dark:text-white">{{ booking.clientName
+                                    }}</h4>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ booking.startDate }} - {{
+                                    booking.endDate }}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-gray-900 dark:text-white">${{ booking.earnings | number
+                                }}</p>
+                            <span
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 mt-1">
+                                {{ booking.status }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="upcomingBookings().length === 0" class="p-8 text-center text-gray-500 dark:text-gray-400">
+                    No upcoming bookings.
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity / Past Jobs -->
+        <div
+            class="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="p-6 border-b border-gray-100 dark:border-gray-700">
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Recent History</h3>
+            </div>
+            <div class="divide-y divide-gray-100 dark:divide-gray-700">
+                <div *ngFor="let booking of pastBookings()"
+                    class="p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                    <div>
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">{{ booking.clientName }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ booking.endDate }}</p>
+                    </div>
+                    <span class="text-sm font-medium text-gray-600 dark:text-gray-300">+${{ booking.earnings }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

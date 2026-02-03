@@ -1,0 +1,4 @@
+/* Canvas touch behavior rejection to prevent scrolling while signing */
+canvas {
+    touch-action: none;
+}

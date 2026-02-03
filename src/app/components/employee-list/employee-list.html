@@ -1,0 +1,91 @@
+<div class="container mx-auto px-4 py-8 pb-32">
+    <div class="mb-8 text-center">
+        <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl mb-2">Build Your Dream Team</h1>
+        <p class="text-lg text-gray-600">Select the best candidates for your project and manage your budget in
+            real-time.</p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Sidebar Filters -->
+        <div class="w-full lg:w-1/4">
+            <app-filter-sidebar [availableSkills]="availableSkills()" [maxPrice]="maxRate()"
+                (filterChange)="onFilterChange($event)">
+            </app-filter-sidebar>
+        </div>
+
+        <!-- Employee Grid -->
+        <div class="w-full lg:w-3/4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                <app-employee-card *ngFor="let employee of filteredEmployees()" [employee]="employee"
+                    [isSelected]="isSelected(employee)" (toggleSelection)="toggleSelection($event)"
+                    (viewProfile)="openDetailModal($event)">
+                </app-employee-card>
+            </div>
+
+            <!-- Empty State -->
+            <div *ngIf="filteredEmployees().length === 0"
+                class="text-center py-20 bg-white rounded-lg border border-dashed border-gray-300">
+                <p class="text-gray-500 text-xl">No candidates match your filters.</p>
+                <p class="text-gray-400 text-sm mt-2">Try adjusting your search criteria.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sticky Cost Summary Footer -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-gray-200 shadow-lg transform transition-transform duration-300 z-40"
+    [class.translate-y-full]="selectedCount() === 0" [class.translate-y-0]="selectedCount() > 0">
+    <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+            <div class="bg-indigo-100 p-2 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-gray-500">Selected Candidates</p>
+                <p class="text-2xl font-bold text-gray-900">{{ selectedCount() }}</p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-8">
+            <div class="text-right">
+                <p class="text-sm font-medium text-gray-500">Total Daily Cost</p>
+                <p class="text-3xl font-extrabold text-indigo-600">${{ totalCost() }}</p>
+            </div>
+            <button (click)="openModal()"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-bold shadow-md transition-colors duration-200">
+                Proceed to Hire
+            </button>
+        </div>
+    </div>
+</div>
+
+<app-hire-summary-modal *ngIf="isModalOpen()" [employees]="selectedEmployeeList()" [dailyCost]="totalCost()"
+    (close)="closeModal()" (confirm)="confirmHire($event)">
+</app-hire-summary-modal>
+
+<app-employee-detail-modal *ngIf="selectedEmployeeForView()" [employee]="selectedEmployeeForView()!"
+    (close)="closeDetailModal()" (hire)="hireFromDetail()"></app-employee-detail-modal>
+
+<!-- Comparison Floating Bar -->
+<app-comparison-floating-bar (openComparison)="openComparisonModal()"></app-comparison-floating-bar>
+
+<!-- Comparison Modal -->
+<app-comparison-modal *ngIf="isComparisonModalOpen()" [candidates]="comparisonCandidates()"
+    (close)="closeComparisonModal()" (hireCandidate)="hireFromComparison($event)">
+</app-comparison-modal>
+
+<!-- Contract Modal -->
+<app-contract-modal *ngIf="isContractModalOpen() && pendingContractData()" [employees]="selectedEmployeeList()"
+    [totalCost]="pendingContractData()!.totalCost" [startDate]="pendingContractData()!.startDate"
+    [endDate]="pendingContractData()!.endDate" (close)="closeContractModal()" (signed)="onContractSigned()">
+</app-contract-modal>
+
+<!-- Payment Process -->
+<app-payment-process *ngIf="isPaymentProcessing() && pendingContractData()" [amount]="pendingContractData()!.totalCost"
+    [description]="'Hiring ' + selectedCount() + ' employees'" (close)="closePayment()"
+    (paymentSuccess)="onPaymentSuccess()">
+</app-payment-process>
